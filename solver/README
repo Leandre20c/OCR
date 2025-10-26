@@ -142,16 +142,11 @@ Commandes de test:
 UTILISATION RAPIDE
 ========================================
 
-1. Générer toutes les grilles:
-   bash generate_test_grids.sh
-
-2. Compiler le solver:
+1. Compiler le solver:
    make
 
-3. Lancer tous les tests automatiques:
-   bash test_solver.sh
 
-4. Tester manuellement une grille:
+2. Tester manuellement une grille:
    ./solver grid_epita.txt epita
 
 ========================================
