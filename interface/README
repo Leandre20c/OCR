@@ -1,0 +1,152 @@
+Word Search Solver - SDL2 Interface
+A graphical interface for the OCR Word Search Solver project using SDL2.
+EPITA S3 Project - 2024/2025
+
+📋 Table of Contents
+
+Features
+Requirements
+Installation
+Compilation
+Usage
+Controls
+Project Structure
+Troubleshooting
+
+
+✨ Features
+Current Implementation
+
+Image Loading
+
+Load word search grid images from file browser
+Support for PNG, JPG, JPEG, and BMP formats
+Command-line argument support
+
+
+Image Viewing
+
+Zoom in/out (20% to 500%)
+Pan/scroll the image
+Reset view to default
+Display image information (size, zoom level)
+
+
+User Interface
+
+Welcome screen with instructions
+"Open Image" button with file browser
+"Solve Grid" button (ready for integration)
+Real-time zoom and size display
+Keyboard and mouse controls
+
+
+
+Planned Features
+
+Grid solving integration
+Display solved grid with highlighted words
+Save results
+Word list extraction and display
+
+🔨 Compilation
+Using Make
+bash# Compile the interface
+make
+
+# Or compile with verbose output
+make all
+
+# Clean build artifacts
+make clean
+
+# Rebuild from scratch
+make re
+Manual Compilation
+bashgcc -Wall -Wextra -std=c99 $(sdl2-config --cflags) -c main.c -o main.o
+gcc -Wall -Wextra -o main main.o $(sdl2-config --libs) \
+    -lSDL2_image -lSDL2_ttf
+Check Dependencies
+bashmake check-sdl
+
+🚀 Usage
+Basic Usage
+bash# Run the interface
+./main
+
+# Load an image directly
+./main path/to/image.png
+
+# Example
+./main test_grid.png
+File Browser
+
+Click the "Open Image" button or press O
+Select an image file from the list
+Double-click to load or press Enter
+
+Solving (Coming Soon)
+
+Load an image
+Click the "Solve Grid" button
+View the solved grid with highlighted words
+
+
+⌨️ Controls
+File Operations
+ActionControlOpen file browserClick "Open Image" or press OSelect fileSingle click on filenameLoad imageDouble-click on filename or press EnterClose browserPress ESC
+Image Navigation
+ActionControlZoom inMouse Wheel Up, +, or =Zoom outMouse Wheel Down or -Reset zoomPress 0Pan leftLeft Arrow or drag with mousePan rightRight Arrow or drag with mousePan upUp ArrowPan downDown Arrow
+Application
+ActionControlSolve gridClick "Solve Grid" button (when image loaded)QuitPress Q or ESC (when not in browser)
+
+📁 Project Structure
+interface/
+├── main.c              # Main SDL2 interface code
+├── Makefile            # Build configuration
+└── README.md           # This file
+Source Code Overview
+c/* Main components */
+- init_app()           // Initialize SDL2 and create window
+- load_image()         // Load image from file
+- handle_events()      // Process keyboard/mouse input
+- render()             // Draw everything to screen
+- cleanup_app()        // Free resources and quit SDL2
+
+/* UI Components */
+- draw_button()        // Render buttons
+- draw_file_browser()  // Render file selection dialog
+
+🐛 Troubleshooting
+SDL2 Not Found
+bash# Check if SDL2 is installed
+which sdl2-config
+
+# If not found, install it
+make install-deps
+Compilation Errors
+bash# Error: SDL.h: No such file or directory
+sudo apt-get install libsdl2-dev
+
+# Error: cannot find -lSDL2_image
+sudo apt-get install libsdl2-image-dev
+
+# Error: cannot find -lSDL2_ttf
+sudo apt-get install libsdl2-ttf-dev
+Font Not Found
+The interface uses DejaVu Sans font. If text doesn't appear:
+bash# Install the font
+sudo apt-get install fonts-dejavu-core
+
+# Or modify main.c to use a different font path
+Image Won't Load
+
+Check file format (PNG, JPG, BMP only)
+Verify file permissions
+Check console output for error messages
+Try with absolute path: ./main /full/path/to/image.png
+
+Performance Issues
+bash# Compile with optimization
+gcc -O2 -Wall -Wextra $(sdl2-config --cflags) main.c \
+    $(sdl2-config --libs) -lSDL2_image -lSDL2_ttf -o main
