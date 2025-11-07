@@ -136,7 +136,7 @@ int init_app(App *app) {
 
     /* Try to load DejaVu Sans font (common on Linux) */
     app->font = TTF_OpenFont("/usr/share/fonts/truetype/"
-                             "dejavu/DejaVuSans.ttf", 18);
+                             "./dejavu-fonts-ttf-2.37/DejaVuSans.ttf", 18);
     if (!app->font) {
         /* Try alternative path */
         app->font = TTF_OpenFont("/usr/share/fonts/TTF/"
