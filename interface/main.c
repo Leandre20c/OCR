@@ -134,13 +134,37 @@ int init_app(App *app) {
         return 0;
     }
 
-    /* Try to load DejaVu Sans font (common on Linux) */
-    app->font = TTF_OpenFont("/usr/share/fonts/truetype/"
-                             "./dejavu-fonts-ttf-2.37/DejaVuSans.ttf", 18);
+    /* Try to load fonts (local first, then system fonts) */
+    const char *font_paths[] = {
+        /* Local fonts (in current directory) */
+        "./DejaVuSans.ttf",
+        "./fonts/DejaVuSans.ttf",
+        "./DejaVuSans-Bold.ttf",
+        "./fonts/DejaVuSans-Bold.ttf",
+        "./Arial.ttf",
+        "./fonts/Arial.ttf",
+        /* System fonts */
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/TTF/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
+        NULL
+    };
+    
+    app->font = NULL;
+    for (int i = 0; font_paths[i] != NULL; i++) {
+        app->font = TTF_OpenFont(font_paths[i], 18);
+        if (app->font) {
+            printf("Loaded font: %s\n", font_paths[i]);
+            break;
+        }
+    }
+    
     if (!app->font) {
-        /* Try alternative path */
-        app->font = TTF_OpenFont("/usr/share/fonts/TTF/"
-                                 "DejaVuSans.ttf", 18);
+        fprintf(stderr, "Warning: No font found. Text will not display.\n");
+        fprintf(stderr, "Tried local and system font paths.\n");
+        fprintf(stderr, "Place a .ttf font in the current directory.\n");
     }
 
     /* Initialize application state */
