@@ -1,0 +1,13 @@
+# Grid and Word List Coordinates
+GRID
+179 13
+782 13
+782 615
+179 615
+
+WORD_LIST
+15 103
+142 103
+142 418
+15 418
+
