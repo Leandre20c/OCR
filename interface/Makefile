@@ -1,11 +1,15 @@
+## 🎨 Makefile pour une application C utilisant GTK 3
+# Remplace les dépendances SDL2 par GTK 3
+
 # Compiler and flags
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99
-LDFLAGS = 
+LDFLAGS =
 
-# SDL2 flags
-SDL_CFLAGS = $(shell sdl2-config --cflags)
-SDL_LDFLAGS = $(shell sdl2-config --libs) -lSDL2_image -lSDL2_ttf
+# 💡 GTK 3 flags (remplace SDL_CFLAGS et SDL_LDFLAGS)
+# pkg-config récupère les drapeaux de compilation et d'édition de liens pour GTK 3
+GTK_CFLAGS = $(shell pkg-config --cflags gtk+-3.0)
+GTK_LDFLAGS = $(shell pkg-config --libs gtk+-3.0)
 
 # Target executable
 TARGET = main
@@ -19,13 +23,13 @@ OBJ = $(SRC:.c=.o)
 # Default target
 all: $(TARGET)
 
-# Build main interface
+## 🔨 Build main interface
 $(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $@ $^ $(SDL_LDFLAGS)
+	$(CC) $(CFLAGS) -o $@ $^ $(GTK_LDFLAGS)
 
-# Compile object files with SDL flags
+## ⚙️ Compile object files with GTK flags
 %.o: %.c
-	$(CC) $(CFLAGS) $(SDL_CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(GTK_CFLAGS) -c $< -o $@
 
 # Clean build artifacts
 clean:
@@ -38,34 +42,33 @@ re: clean all
 run: $(TARGET)
 	./$(TARGET)
 
-# Run with an example image
+# Run with an example image (GTK will handle the command line arg differently)
 run-test: $(TARGET)
-	./$(TARGET) test_image.png
+	./$(TARGET)
 
 # Install dependencies (Ubuntu/Debian)
 install-deps:
-	@echo "Installing SDL2 dependencies..."
+	@echo "Installing GTK 3 dependencies..."
 	sudo apt-get update
-	sudo apt-get install -y libsdl2-dev libsdl2-image-dev \
-	                        libsdl2-ttf-dev
+	sudo apt-get install -y libgtk-3-dev
 
-# Check if SDL2 is installed
-check-sdl:
-	@echo "Checking SDL2 installation..."
-	@sdl2-config --version || echo "SDL2 not found!"
-	@echo "SDL2 compile flags: $(SDL_CFLAGS)"
-	@echo "SDL2 link flags: $(SDL_LDFLAGS)"
+# Check if GTK 3 is installed
+check-gtk:
+	@echo "Checking GTK 3 installation..."
+	@pkg-config --modversion gtk+-3.0 || echo "GTK 3 not found!"
+	@echo "GTK 3 compile flags: $(GTK_CFLAGS)"
+	@echo "GTK 3 link flags: $(GTK_LDFLAGS)"
 
 # Show help
 help:
 	@echo "Available targets:"
-	@echo "  make          - Compile the interface"
-	@echo "  make clean    - Remove compiled files"
-	@echo "  make re       - Recompile everything"
-	@echo "  make run      - Run the program"
-	@echo "  make run-test - Run with test image"
-	@echo "  make check-sdl- Check SDL2 installation"
-	@echo "  make help     - Show this help"
+	@echo "  make            - Compile the interface (GTK 3)"
+	@echo "  make clean      - Remove compiled files"
+	@echo "  make re         - Recompile everything"
+	@echo "  make run        - Run the program"
+	@echo "  make install-deps - Install GTK 3 dependencies (Debian/Ubuntu)"
+	@echo "  make check-gtk  - Check GTK 3 installation"
+	@echo "  make help       - Show this help"
 
 # Phony targets
-.PHONY: all clean re run run-test install-deps check-sdl help
+.PHONY: all clean re run run-test install-deps check-gtk help
