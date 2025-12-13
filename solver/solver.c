@@ -101,6 +101,8 @@ int search_direction(Grid *grid, const char *word, int start_x,
     int word_len = strlen(word);
     int x = start_x;
     int y = start_y;
+    int errors = 0;
+    const int MAX_ERRORS = 2;
 
     // Check if word can fit in this direction
     for (int i = 0; i < word_len; i++) {
@@ -113,7 +115,10 @@ int search_direction(Grid *grid, const char *word, int start_x,
         // Check character match
         if (toupper((unsigned char)grid->data[y][x]) !=
             toupper((unsigned char)word[i])) {
-            return 0;
+            errors++;
+            if (errors > MAX_ERRORS) {
+                return 0;
+            }
         }
 
         // Move to next position
@@ -157,32 +162,32 @@ int search_word(Grid *grid, const char *word,
 
 int main(int argc, char *argv[]) {
     // Check arguments
-    if (argc != 3) {
-        fprintf(stderr, "Usage: %s <grid_file> <word>\n", argv[0]);
-        return 1;
+    if (argc < 3) {
+        return -1;
     }
 
     const char *filename = argv[1];
-    char *word = argv[2];
-
-    // Convert word to uppercase
-    char word_upper[MAX_WORD_LENGTH];
-    strncpy(word_upper, word, MAX_WORD_LENGTH - 1);
-    word_upper[MAX_WORD_LENGTH - 1] = '\0';
-    to_uppercase(word_upper);
 
     // Load grid
     Grid *grid = load_grid(filename);
     if (!grid) {
-        return 1;
+        return -1;
     }
 
     // Search word
     Coord start, end;
-    if (search_word(grid, word_upper, &start, &end)) {
-        printf("(%d,%d)(%d,%d)\n", start.x, start.y, end.x, end.y);
-    } else {
-        printf("Not found\n");
+    for (int i = 2; i < argc; i++) {
+        char *word = argv[i];
+        char word_upper[MAX_WORD_LENGTH];
+        strncpy(word_upper, word, MAX_WORD_LENGTH - 1);
+        word_upper[MAX_WORD_LENGTH - 1] = '\0';
+        to_uppercase(word_upper);
+
+        if (search_word(grid, word_upper, &start, &end)) {
+            printf("(%d,%d)(%d,%d)\n", start.x, start.y, end.x, end.y);
+        } else {
+            printf("Not found\n");
+        }
     }
 
     // Cleanup
