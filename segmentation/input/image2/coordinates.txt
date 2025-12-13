@@ -1,0 +1,14 @@
+# Grid and Word List Coordinates
+GRID
+12 14
+658 14
+658 662
+12 662
+SIZE: 646 648
+
+WORD_LIST
+707 34
+883 34
+883 662
+707 662
+
