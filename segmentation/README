@@ -1,9 +1,3 @@
-Cette v1 de la segmentation est concentrée sur le niveau 1 pour avoir un rendu 
-fonctionnel et un schéma d'application viable. Les tailles des grilles et cases
-ont été mises manuellement dans le code et son  voué à changer en récupérant
-les coordonées transmises lors du prepocessing puis appliquer des calculs pour
-retrouver une taille normalisée des cases à transmettre.
-
-L'utilisation se fait avec les commandes suivantes :
-- make
-- ./extract_letters output_detected.png (ou bmp)
+make
+./bin/segmentation input/image1 17 17
+./bin/segmentation input/image2 12 12  
