@@ -222,4 +222,7 @@ Manually test a grid:
 ./solver grid_epita.txt epita
 
 
+./solver grid_epita.txt epita
+
+
 ========================================
