@@ -3,23 +3,37 @@
 
 #include <SDL2/SDL.h>
 
-// rectangle structure
+/*
+ * Structure: Rectangle
+ * Represents a box on the image.
+ * x, y: Top-left corner position.
+ * width, height: Size of the box.
+ * found: 1 if we found something, 0 if empty.
+ */
 typedef struct {
-    int x;        // Position X (top left corner)
-    int y;        // Position Y (top left corner)
-    int width;  
-    int height; 
-    int found;    // 1 if detected, else 0
+    int x;
+    int y;
+    int width;
+    int height;
+    int found; 
 } Rectangle;
 
-// detect grid position
+/*
+ * Function: detect_grid
+ * Finds the main puzzle grid in the image.
+ * Strategy:
+ * The grid is usually the biggest block of text.
+ */
 Rectangle detect_grid(SDL_Surface *surface);
 
-// detect word list (needs grid to exclude it)
-Rectangle detect_word_list(SDL_Surface *surface, Rectangle grid);
-
-// visualisation
-void draw_rectangle(SDL_Surface *surface, Rectangle rect, Uint8 r, Uint8 g,
-        Uint8 b);
+/*
+ * Function: detect_word_list
+ * Finds the list of words to search for.
+ * Strategy:
+ * 1. We take the image and erase the grid (we paint it white).
+ * 2. We look for the biggest remaining block of text.
+ * Note: You must find the 'grid_rect' first before calling this.
+ */
+Rectangle detect_word_list(SDL_Surface *surface, Rectangle grid_rect);
 
 #endif
