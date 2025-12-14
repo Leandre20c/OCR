@@ -1,5 +1,0 @@
-Ce projet ce découpe en 4 dossiers représentant les 4 parties de l'OCR. Ce qui 
-est proposé est la première version fonctionnelle de chacune de ses parties.
-
-L'utilisation se fait avec des Makefile et des tests sont déjà présents dans
-les dossiers. 

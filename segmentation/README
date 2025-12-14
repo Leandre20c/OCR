@@ -1,3 +1,0 @@
-make
-./bin/segmentation input/image1 17 17
-./bin/segmentation input/image2 12 12  

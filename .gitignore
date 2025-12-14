@@ -1,0 +1,52 @@
+# Python
+*.py
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+venv/
+env/
+ENV/
+.venv
+
+# BMP images
+*.bmp
+
+# Text files
+*.txt
+
+# Dataset folder
+data/
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.exe
+ocr_network
+ocr_weights.dat
+
+# Output files
+output*.json
+resultat.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.Zone.Identifier
+
+# Misc
+script_python/
